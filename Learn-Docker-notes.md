@@ -1,10 +1,11 @@
 # Docker learning
-================
 
-what is a container: pkg app with all dependancies and config. pkg can be easily moved around (portability). Makes deployment and
-development easier
+what is a container: 
+pkg app with all dependencies and config. 
+pkg can be easily moved around (portability). Makes deployment and development easier 
 
-where do they live? public/private repository. public repository = dockerhub portal
+where do they live? 
+public/private repository. public repository = dockerhub portal
 
 
 what problem does container solve? team of developers working on an application. ex, you have a JS app and need postgres sql, 
