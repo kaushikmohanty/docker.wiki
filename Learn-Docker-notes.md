@@ -1,102 +1,78 @@
 # Docker learning
 
-what is a container: 
+### what is a container: 
 pkg app with all dependencies and config. 
 pkg can be easily moved around (portability). Makes deployment and development easier 
 
-where do they live? 
+### where do they live? 
 public/private repository. public repository = dockerhub portal
 
+### What problem does container solve? 
+team of developers working on an application. ex, you have a JS app and need postgres sql, redis for messaging. Every developer will need to install the binaries in their local dev env. Multiple steps of installation and it could go wrong. Setting up a new env can be tedious.
+With containers, you do not have to install any of these pkgs on top of the OS. Container has its own isolated env. packaged with all needed configuration. 1 cmd to fetches the container and starts the container. Can run same app with 2 different versions in the local env w/o conflicts
 
-what problem does container solve? team of developers working on an application. ex, you have a JS app and need postgres sql, 
-redis for messaging. Every developer will need to install the binaries in their local dev env. Multiple steps of installation
-and it could go wrong. Setting up a new env can be tedious.
-with containers, you do not have to install any of these pkgs on top of the OS. Container has its own isolated env. 
-packaged with all needed configuration. 1 cmd to fetches the container and starts the container.
-can run same app with 2 different versions in the local env w/o conflicts
+### How containers help improve application deployment?
+before: developer will give the .jar file + instructions, DB service + instructions passed on to operations team. Problem with this approach is, this is tedious and conflicts may arise, instructions missed out / misinterpretation of instructions after: pull the container from the container repository and deploy, no server configuration. only requirement is to have docker runtime installed on the server which is a 1 time effort
 
-how containers help improve application deployment
-before: developer will give the .jar file + instructions, DB service + instructions passed on to operations team. Problem with
-this approach is, this is tedious and conflicts may arise, instructions missed out / misinterpretation of instructions
-after: pull the container from the container repository and deploy, no server configuration. only requirement is to have
-docker runtime installed on the server which is a 1 time effort
-
-what is a container?
-made up of images. layers of stacked images and at the base there is usually a small linux based image (ex, alpine). Base image
-being small allows container size to be small. On top of base image there will be the application image.
+### what is a container?
+made up of images. layers of stacked images and at the base there is usually a small linux based image (ex, alpine). Base image being small allows container size to be small. On top of base image there will be the application image.
 
 docker run <image>
 docker ps --> shows running containers
 
 docker image: actual pkg. artifact which is movable. and its not running.
-docker container: when we pull the image to a local m/c and is started. And its running
+docker container: running instance of image. when we pull the image to a local m/c and is started. And its running
 
-docker vs VM
-OS level: OS has 2 laters, kernel and application layer.
+### docker vs VM
+OS level: OS has 2 layers, kernel and application layer.
 docker virtualizes the application layer. Uses kernel of the host
-VM has the application layer + kernet. So, it does not use the host kernel
+VM has the application layer + kernel. So, it does not use the host kernel
 
 docker images are smaller vs VM's
-
 docker is much faster than VM's
 
 VM image of any OS can be run on any host. Docker will not allow that.
 
 docker pull <image> --> pulls the image from repository to local
-
 docker run <image> --> starts the container
 docker run -d <image> - starts the container in the background
 docker stop <image> --> stops the container
 docker start <image> --> starts the container
 docker run = docker pull + docker start
-
-
 docker ps --> shows which containers are running
 docker ps -a --> list out all containers (active or inactive)
-
 docker rm <container id> --> remove container
-
-docker run -p<PC port>:<container port> <image> --> run container mapped to specific ports on PC. This allows for running
-different versions of the application and have access to them
-
+docker run -p<PC port>:<container port> <image> --> run container mapped to specific ports on PC. This allows for running different versions of the application and have access to them
 docker logs <container id / container name> --> shows the logs of that particular docker container
-
 docker run <image> --name <container name> --> allows for naming containers
-
 docker exec <container id / container name> -it /bin/bash --> allows to get in as root into the docker container
-
 docker network ls --> lists the docker networks
-
 docker logs <container id / container name> -f --> realtime logs
-
 docker build -t <app name> <directory>
 
-Demo Project
-=============
+## Demo Project
 development --> CI/CD --> deployment (in stage/prod)
 
-overview:
-developing a javascript application, use mongo DB from docker hub --> commit the js to git --> use jenkins for CI, build js app
-and create docker image --> push this to docker repository --> dev server pulls the application from docker respository
-and mongo DB from docker hub and both run as a app. if a engineer logs into the dev server, they can test/use the app
+### Overview:
+developing a java script application, use mongo DB from docker hub --> commit the js to git --> use jenkins for CI, build js app and create docker image --> push this to docker repository --> dev server pulls the application from docker repository and mongo DB from docker hub and both run as a app. if a engineer logs into the dev server, they can test/use the app
 
 |----------------|   |----------------|            |---------|
 |HTML 5 Frontend | + |node js backend |----------> |Mongo DB | docker container
 |----------------|   |----------------|            |---------|
-localhost:3000/my-app                                    |
-														 |
-												   |-------------|
-												   |Mongo Express| docker container
-												   |-------------|
-												   localhost:8081/db/my-db
+       app in docker container                          |
+localhost:3000/my-app                                   |
+                                                        |
+                                                   |--------------|
+                                                   | mongo express| docker container
+                                                   |--------------|
+                                                 localhost:8081/db/my-db
+
 
 JS, nodejs app + mongo DB from docker hub
 
-develop a UI app using javascript and html5 in the front end and node js in the backend + integrate w/ mongo DB database
-localhost:3000/my-app
+develop a UI app using javascript and html5 in the front, node js in the backend + integrate with mongo DB database. access: localhost:3000/my-app
 
-also, use docker container of mongo UI ie. mongo express
-localhost: 8081/db/my-db
+also, use docker container of mongo UI ie. mongo express. access: localhost:8081/db/my-db
 
 docker network create mongo-network
 docker network ls
