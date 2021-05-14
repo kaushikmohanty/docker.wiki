@@ -58,23 +58,9 @@ developing a java script application, use mongo DB from docker hub --> commit th
 
 ![]( https://user-images.githubusercontent.com/45496681/118317676-fdaf5900-b515-11eb-9798-b4fe7b1b4418.png)
 
-|----------------|   |----------------|            |---------|
-|HTML 5 Frontend | + |node js backend |----------> |Mongo DB | docker container
-|----------------|   |----------------|            |---------|
-       app in docker container                          |
-       localhost:3000/my-app                            |
-                                                        |
-                                                   |--------------|
-                                                   | mongo express| docker container
-                                                   |--------------|
-                                                 localhost:8081/db/my-db
-
-
 JS, nodejs app + mongo DB from docker hub
 
-develop a UI app using javascript and html5 in the front, node js in the backend + integrate with mongo DB database. access: localhost:3000/my-app
-
-also, use docker container of mongo UI ie. mongo express. access: localhost:8081/db/my-db
+develop a UI app using javascript and html5 in the front, node js in the backend + integrate with mongo DB database. access: localhost:3000/my-app. Also, use docker container of mongo UI ie. mongo express. access: localhost:8081/db/my-db
 
 docker network create mongo-network
 docker network ls
