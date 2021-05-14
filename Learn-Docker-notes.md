@@ -1,4 +1,4 @@
-Docker learning
+# Docker learning
 ================
 
 what is a container: pkg app with all dependancies and config. pkg can be easily moved around (portability). Makes deployment and
