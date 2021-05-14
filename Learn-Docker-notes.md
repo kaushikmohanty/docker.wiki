@@ -33,21 +33,37 @@ docker is much faster than VM's
 
 VM image of any OS can be run on any host. Docker will not allow that.
 
+### commands:
 docker pull <image> --> pulls the image from repository to local
+
 docker run <image> --> starts the container
+
 docker run -d <image> - starts the container in the background
+
 docker stop <image> --> stops the container
+
 docker start <image> --> starts the container
+
 docker run = docker pull + docker start
+
 docker ps --> shows which containers are running
+
 docker ps -a --> list out all containers (active or inactive)
+
 docker rm <container id> --> remove container
-docker run -p<PC port>:<container port> <image> --> run container mapped to specific ports on PC. This allows for running different versions of the application and have access to them
+
+docker run -p<PC port>:<container port> <image> --> run container mapped to specific ports on PC. This allows for  running different versions of the application and have access to them
+
 docker logs <container id / container name> --> shows the logs of that particular docker container
+
 docker run <image> --name <container name> --> allows for naming containers
+
 docker exec <container id / container name> -it /bin/bash --> allows to get in as root into the docker container
+
 docker network ls --> lists the docker networks
+
 docker logs <container id / container name> -f --> realtime logs
+
 docker build -t <app name> <directory>
 
 ## Demo Project
