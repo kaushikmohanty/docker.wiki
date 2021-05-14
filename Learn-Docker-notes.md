@@ -56,11 +56,13 @@ development --> CI/CD --> deployment (in stage/prod)
 ### Overview:
 developing a java script application, use mongo DB from docker hub --> commit the js to git --> use jenkins for CI, build js app and create docker image --> push this to docker repository --> dev server pulls the application from docker repository and mongo DB from docker hub and both run as a app. if a engineer logs into the dev server, they can test/use the app
 
+
+
 |----------------|   |----------------|            |---------|
 |HTML 5 Frontend | + |node js backend |----------> |Mongo DB | docker container
 |----------------|   |----------------|            |---------|
        app in docker container                          |
-localhost:3000/my-app                                   |
+       localhost:3000/my-app                            |
                                                         |
                                                    |--------------|
                                                    | mongo express| docker container
