@@ -135,22 +135,11 @@ when container is restarted, data is lost. No data persistence in the container 
 Till above, application developed and tested
 Next step is deployment (ie. pkg the js app in a container and deploy)
 
-|----------|     commit
-|docker hub| -------------> GIT --------> CI Jenkins -----------> push to docker repository
-|----------|                              					
-      |                                  builds js app &	
-      |									creates docker image
-|-------------|							based on Dockerfile in GIT repository
-|mongodb      |
-|mongo express|
-|js           |
-|-------------|
-   js app
+![app-building-2](https://user-images.githubusercontent.com/45496681/118362871-34857d80-b5af-11eb-968d-6d149aa43d20.png)
 
-docker file:
-is a blueprint for building docker images and is called docker file
+docker file: is a blueprint for building docker images and is called docker file
 
-since this is a js app, we need a node application, instead of basing on alpine/base linux which requires
+Since this is a js app, we need a node application, instead of basing on alpine/base linux which requires
 us to install node application
 
 docker file syntax:
