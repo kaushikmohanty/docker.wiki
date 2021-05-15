@@ -126,8 +126,8 @@ makes it easier to run multiple docker run commands
 
 create a yaml file which has inputs to the docker compose (ex, mongo.yaml)
 
-docker-compose -f <yaml file> up -d --> brings up the containers specified in the yaml file
-docker-compose -f <yaml file> down --> brings down the containers specified in the yaml file, removes n/w
+docker-compose -f yaml-file-name up -d --> brings up the containers specified in the yaml file
+docker-compose -f yaml-file-name down --> brings down the containers specified in the yaml file, removes n/w
 
 when container is restarted, data is lost. No data persistence in the container itself
 --> docker volumes allow for data persistence
