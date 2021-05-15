@@ -1,21 +1,23 @@
 # Docker learning
 
 ### what is a container: 
-pkg app with all dependencies and config. 
-pkg can be easily moved around (portability). Makes deployment and development easier 
+* pkg app with all dependencies and config. 
+* pkg can be easily moved around (portability). Makes deployment and development easier 
 
 ### where do they live? 
 public/private repository. public repository = dockerhub portal
 
 ### What problem does container solve? 
-team of developers working on an application. ex, you have a JS app and need postgres sql, redis for messaging. Every developer will need to install the binaries in their local dev env. Multiple steps of installation and it could go wrong. Setting up a new env can be tedious.
-With containers, you do not have to install any of these pkgs on top of the OS. Container has its own isolated env. packaged with all needed configuration. 1 cmd to fetches the container and starts the container. Can run same app with 2 different versions in the local env w/o conflicts
+* team of developers working on an application. ex, you have a JS app and need postgres sql, redis for messaging. * Every developer will need to install the binaries in their local dev env. Multiple steps of installation and it could go wrong. Setting up a new env can be tedious. With containers, you do not have to install any of these pkgs on top of the OS. Container has its own isolated env. packaged with all needed configuration. 1 cmd to fetches the container and starts the container. 
+* Can run same app with 2 different versions in the local env w/o conflicts
 
 ### How containers help improve application deployment?
 before: developer will give the .jar file + instructions, DB service + instructions passed on to operations team. Problem with this approach is, this is tedious and conflicts may arise, instructions missed out / misinterpretation of instructions after: pull the container from the container repository and deploy, no server configuration. only requirement is to have docker runtime installed on the server which is a 1 time effort
 
 ### what is a container?
-made up of images. layers of stacked images and at the base there is usually a small linux based image (ex, alpine). Base image being small allows container size to be small. On top of base image there will be the application image.
+* made up of images. 
+* layers of stacked images and at the base there is usually a small linux based image (ex, alpine). 
+* Base image being small allows container size to be small. On top of base image there will be the application image.
 
 docker run <image>
 docker ps --> shows running containers
@@ -24,9 +26,9 @@ docker image: actual pkg. artifact which is movable. and its not running.
 docker container: running instance of image. when we pull the image to a local m/c and is started. And its running
 
 ### docker vs VM
-OS level: OS has 2 layers, kernel and application layer.
-docker virtualizes the application layer. Uses kernel of the host
-VM has the application layer + kernel. So, it does not use the host kernel
+* OS level: OS has 2 layers, kernel and application layer.
+* docker virtualizes the application layer. Uses kernel of the host
+* VM has the application layer + kernel. So, it does not use the host kernel
 
 docker images are smaller vs VM's
 docker is much faster than VM's
@@ -109,21 +111,18 @@ node server.js
 
 checkout the page at localhost:3000
 
-edit the data and observe the column in database, also observe the logs in the mongodb container
+Edit the data and observe the column in database, also observe the logs in the mongodb container
 
-overview of index.html, written in html5
-define sizes of various elements in the page --> use javascript functions to initialize, update profile requests, 
-update profiles --> body of html contains name, email, interest and edit profile button --> class container
+### Overview of index.html, written in html5
+define sizes of various elements in the page --> use javascript functions to initialize, update profile requests,  update profiles --> body of html contains name, email, interest and edit profile button --> class container
 
-overview of server.js, written in javascript
-definitions --> get inputs from index.html --> start app locally / start app as docker container -->
-define DB to use --> catch exceptions
+### Overview of server.js, written in javascript
+definitions --> get inputs from index.html --> start app locally / start app as docker container --> define DB to use --> catch exceptions
 
-docker compose:
+### docker compose:
 makes it easier to run multiple docker run commands
-will also take care of creating a common network for the containers
-docker run commands written in a structured way and 'docker compose' uses it to run and interact with
-the containers
+* will also take care of creating a common network for the containers
+* docker run commands written in a structured way and 'docker compose' uses it to run and interact with the containers
 
 create a yaml file which has inputs to the docker compose (ex, mongo.yaml)
 
@@ -133,8 +132,8 @@ docker-compose -f <yaml file> down --> brings down the containers specified in t
 when container is restarted, data is lost. No data persistence in the container itself
 --> docker volumes allow for data persistence
 
-till above, application developed and tested, next step is deployment ie. pkg the js app in a container
-and deploy
+Till above, application developed and tested
+Next step is deployment (ie. pkg the js app in a container and deploy)
 
 |----------|     commit
 |docker hub| -------------> GIT --------> CI Jenkins -----------> push to docker repository
@@ -146,7 +145,7 @@ and deploy
 |mongo express|
 |js           |
 |-------------|
-js app
+   js app
 
 docker file:
 is a blueprint for building docker images and is called docker file
