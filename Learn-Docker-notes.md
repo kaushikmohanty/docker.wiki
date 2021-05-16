@@ -137,12 +137,11 @@ Next step is deployment (ie. pkg the js app in a container and deploy)
 
 ![app-building-2](https://user-images.githubusercontent.com/45496681/118362871-34857d80-b5af-11eb-968d-6d149aa43d20.png)
 
-docker file: is a blueprint for building docker images and is called docker file
+Dockerfile: is a blueprint for building docker images and is called docker file
 
-Since this is a js app, we need a node application, instead of basing on alpine/base linux which requires
-us to install node application
+Since this is a js app, we need a node application, instead of basing on alpine/base linux which requires us to install node application
 
-docker file syntax:
+### Dockerfile syntax:
 FROM node
 
 ENV MONGO_DB_USERNAME=admin \
@@ -166,21 +165,19 @@ Image layers for the app:
 | alpine:3.11      |
 |------------------|
 
-create the Dockerfile
+create the Dockerfile --> copies the app files and executes server.js cmd
 
-docker build -t my-app:1.0 . --> build the docker image. simulated what Jenkins does. Jenkins takes the docker file
-and builds the docker images based on the docker file
+docker build -t my-app:1.0 . --> build the docker image. simulated what Jenkins does. Jenkins takes the docker file and builds the docker images based on the docker file
 
 whenever you adjust the Dockerfile, docker image needs to be rebuilt
 
 docker run my-app:1.0 --> run the docker container
-checkout the logs using docker logs <container id>
-get into the container using docker exec -ot <container id>
+Checkout the logs using docker logs <container id>
+Get into the container using docker exec -it <container id> and checkout the logs
 
-Private docker registry: create private repository for docker images in AWS ECR, how to build and tag
-images, push them into a private repository
+Private docker registry: create private repository for docker images in AWS ECR, how to build and tag images, push them into a private repository
 
-step 1: create a private repository for docker (also called docker registry). Here, we will do it on AWS
+### step 1: Create a private repository for docker (also called docker registry). Here, we will do it on AWS
 
 use service ECR (elastic container registry) - meant for storing, managing, sharing and deploying container
 images and artifacts anywhere.
