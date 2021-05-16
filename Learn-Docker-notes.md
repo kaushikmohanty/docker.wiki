@@ -169,7 +169,7 @@ create the Dockerfile --> copies the app files and executes server.js cmd
 
 docker build -t my-app:1.0 . --> build the docker image. simulated what Jenkins does. Jenkins takes the docker file and builds the docker images based on the docker file
 
-whenever you adjust the Dockerfile, docker image needs to be rebuilt
+_whenever you adjust the Dockerfile, docker image needs to be rebuilt_
 
 docker run my-app:1.0 --> run the docker container
 Checkout the logs using docker logs <container id>
@@ -179,36 +179,35 @@ Private docker registry: create private repository for docker images in AWS ECR,
 
 ### step 1: Create a private repository for docker (also called docker registry). Here, we will do it on AWS
 
-use service ECR (elastic container registry) - meant for storing, managing, sharing and deploying container
-images and artifacts anywhere.
+use service ECR (elastic container registry) - meant for storing, managing, sharing and deploying container images and artifacts anywhere.
 
 AWS > ECR > create respository > "my-app" repository name with namespace already populated
 
-step 2: push the docker container image to this repository
+### step 2: push the docker container image to this repository
 
 authenticate to ECR via login credentials --> aws ecr get-login-password --region ap-south-1 | docker login --username AWS --password-stdin 394337339376.dkr.ecr.ap-south-1.amazonaws.com
 --> should get "Login succeeded" message
 
-tag the image --> docker tag my-app:1.0 394337339376.dkr.ecr.ap-south-1.amazonaws.com/my-app:1.0
+### step 3: tag the image --> docker tag my-app:1.0 394337339376.dkr.ecr.ap-south-1.amazonaws.com/my-app:1.0
 
-push the image to ECR repository --> docker push 394337339376.dkr.ecr.ap-south-1.amazonaws.com/my-app:1.0
+### step 4: push the image to ECR repository --> docker push 394337339376.dkr.ecr.ap-south-1.amazonaws.com/my-app:1.0
 --> check in the ECR repository and the image should be available
 
-step 3: create and push a version 1.1 of the app
+### step 5: create and push a version 1.1 of the app
 
 make modification to the Dockerfile or server.js --> docker build -t my-app:1.1
 --> docker tag my-app:1.1 394337339376.dkr.ecr.ap-south-1.amazonaws.com/my-app:1.1
 --> docker push 394337339376.dkr.ecr.ap-south-1.amazonaws.com/my-app:1.1
 check in the ECR repository and version 1.1 should be available
 
-deploy containerised app: after building the the containerized app and saving it to a private repository, 
-deploy it on a development/integration server. Use docker-compose to deploy that application.
+### deploy containerized app: after building the the containerized app and saving it to a private repository, deploy it on a development/integration server. Use docker-compose to deploy that application.
 
-step 1: on the dev/integration server, deploy:
+### step 1: on the dev/integration server, deploy:
 (a) deploy the application from the private repository
 (b) deploy mongo DB, mongo express from docker hub
 
-modify server.js to connect to mongodb and not localhost
+### modify server.js to connect to mongodb and not localhost
+
 build the image
 export the image to AWS ECR
 modify mongo.yaml file to contain my-app
@@ -221,9 +220,7 @@ services:
 docker compose -f mongo.yaml up --> will bring up my-app, mongodb and mongo-express in a conainter
 --> access localhost:8081 and localhost:3000 to see the app working
 
-This completes the workflow where a dev/integration server is pulling the image from private repository
-and other images from dockerhub, whole application was deployed and started using docker compose and
-docker run.
+This completes the workflow where a dev/integration server is pulling the image from private repository and other images from dockerhub, whole application was deployed and started using docker compose and docker run.
 
 Docker volumes: used for data persistence. if you have DB/stateful application, that is where its needed
 Problem: when container is removed/restarted data is gone
